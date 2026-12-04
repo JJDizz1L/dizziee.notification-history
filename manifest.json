@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "dizziee.notification-history",
+  "name": "Notification History",
+  "version": "1.0.0",
+  "author": "Dizziee",
+  "description": "Bar icon that opens notification history on left-click (same as Super+Shift+Alt+Comma).",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "Panel.qml" },
+  "barWidget": {
+    "displayName": "Notification History",
+    "description": "Opens notification history on left-click.",
+    "category": "Tools",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}
