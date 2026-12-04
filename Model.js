@@ -11,10 +11,22 @@ function historyCommand() {
   return "omarchy-shell " + HISTORY_TARGET + " " + HISTORY_METHOD
 }
 
+// Fallback path for right-click. Matches the SUPER + SHIFT + comma
+// binding ({ ipc = "notifications.dismissAll" }).
+var DISMISS_ALL_TARGET = "notifications"
+var DISMISS_ALL_METHOD = "dismissAll"
+
+function dismissAllCommand() {
+  return "omarchy-shell " + DISMISS_ALL_TARGET + " " + DISMISS_ALL_METHOD
+}
+
 if (typeof module !== "undefined") {
   module.exports = {
     historyCommand: historyCommand,
     HISTORY_TARGET: HISTORY_TARGET,
-    HISTORY_METHOD: HISTORY_METHOD
+    HISTORY_METHOD: HISTORY_METHOD,
+    dismissAllCommand: dismissAllCommand,
+    DISMISS_ALL_TARGET: DISMISS_ALL_TARGET,
+    DISMISS_ALL_METHOD: DISMISS_ALL_METHOD
   }
 }

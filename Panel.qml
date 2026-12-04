@@ -26,6 +26,15 @@ BarWidget {
     }
   }
 
+  function dismissAll() {
+    if (root.notificationService && typeof root.notificationService.clearAll === "function") {
+      root.notificationService.clearAll("dismissed", true)
+    } else if (root.bar) {
+      // Fallback: same IPC route as SUPER + SHIFT + comma.
+      root.bar.run("omarchy-shell notifications dismissAll")
+    }
+  }
+
   implicitWidth: button.implicitWidth
   implicitHeight: button.implicitHeight
 
@@ -37,6 +46,7 @@ BarWidget {
     tooltipText: strings.t("tooltip")
     onPressed: function(mouseButton) {
       if (mouseButton === Qt.LeftButton) root.showHistory()
+      else if (mouseButton === Qt.RightButton) root.dismissAll()
     }
   }
 }

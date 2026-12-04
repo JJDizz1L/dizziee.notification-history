@@ -41,7 +41,8 @@ No configurable options.
 ## Behavior
 
 - Left-click: opens notification history (direct service call to `replayHistory()`, falling back to `omarchy-shell notifications showHistory`).
-- Other mouse buttons: ignored.
+- Right-click: dismisses all notifications (direct service call to `clearAll()`, falling back to `omarchy-shell notifications dismissAll`).
+- Middle-click: ignored.
 
 ## Preview
 
